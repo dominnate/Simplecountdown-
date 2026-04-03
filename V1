@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Countdown</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      background-color: #f7f7f7;
+    }
+    #countdown {
+      font-size: 48px;
+      font-weight: bold;
+    }
+    #message {
+      margin-top: 20px;
+      font-size: 24px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="countdown"></div>
+<div id="message">until Brittany’s return 😍😍😍😍😍</div>
+
+<script>
+  function getNextSaturdayAt947AMCentral() {
+    const now = new Date();
+
+    // Convert current time to Central Time
+    const options = { timeZone: "America/Chicago" };
+    const centralNow = new Date(now.toLocaleString("en-US", options));
+
+    const day = centralNow.getDay();
+    const daysUntilSaturday = (6 - day + 7) % 7 || 7;
+
+    const target = new Date(centralNow);
+    target.setDate(centralNow.getDate() + daysUntilSaturday);
+    target.setHours(9, 47, 0, 0);
+
+    return target;
+  }
+
+  const targetDate = getNextSaturdayAt947AMCentral();
+
+  function updateCountdown() {
+    const now = new Date();
+    const diff = targetDate - now;
+
+    if (diff <= 0) {
+      document.getElementById("countdown").innerHTML = "00:00:00";
+      return;
+    }
+
+    const hours = Math.floor(diff / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById("countdown").innerHTML =
+      String(hours).padStart(2, '0') + ":" +
+      String(minutes).padStart(2, '0') + ":" +
+      String(seconds).padStart(2, '0');
+  }
+
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+</script>
+
+</body>
+</html>
